@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Сайт-конструктор для учителей, с защитой от копирования и больших текстов ИИ с видео шаблоном" />
+<title>Конструктор шаблона «Три уровня понимания»</title>
+<style>
+  :root{
+    --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37;
+    --accent:#49b6ff; --shadow:0 16px 36px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;
+    color:var(--text);
+    background:radial-gradient(1200px 600px at 20% -10%,rgba(73,182,255,.15),transparent), var(--bg);
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(15,27,43,.75);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(212,175,55,.35);
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:14px 16px;}
+  h1{margin:0;font-size:22px;}
+  main{max-width:1040px;margin:18px auto;padding:0 16px;display:grid;gap:16px;}
+  .card{
+    background:linear-gradient(180deg,rgba(19,36,58,.96),rgba(19,36,58,.88));
+    border-radius:16px;border:1px solid rgba(212,175,55,.3);
+    box-shadow:var(--shadow);padding:16px;
+  }
+  .card h2{margin:0 0 10px;font-size:18px;}
+  .grid{display:grid;gap:12px;}
+  .g2{grid-template-columns:1.1fr 1fr;}
+  @media (max-width:860px){.g2{grid-template-columns:1fr}}
+  label{font-weight:600;display:block;margin-bottom:4px;}
+  input[type="text"],input[type="url"],textarea{
+    width:100%;padding:10px 11px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.18);
+    background:#0b1728;color:var(--text);outline:none;font-size:14px;
+  }
+  textarea{min-height:80px;resize:vertical;}
+  .hint{font-size:12px;color:var(--muted);}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+  button{
+    cursor:pointer;padding:10px 14px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.6);
+    background:linear-gradient(135deg,#1b2d49,#122338);
+    color:#fff;font-weight:600;-webkit-tap-highlight-color:transparent;
+  }
+  button.primary{
+    border-color:#ffd76a;
+    background:linear-gradient(135deg,#2a3f65,#1a2c4a);
+  }
+  .badge-preview{
+    display:inline-flex;align-items:center;
+    border-radius:999px;
+    padding:2px 10px;
+    background:linear-gradient(135deg,#ffe9a6,#d4af37);
+    color:#0c1624;font-size:11px;font-weight:600;margin-left:6px;
+  }
+  .preview-box{
+    border-radius:14px;border:1px dashed rgba(212,175,55,.5);
+    padding:14px;margin-top:4px;
+    background:rgba(8,16,28,.7);
+  }
+  .preview-video-link{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.5);
+    text-decoration:none;color:var(--text);
+    background:radial-gradient(circle at 0 0,rgba(73,182,255,.35),rgba(19,36,58,.95));
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+    font-size:14px;
+  }
+  .preview-video-icon{
+    width:32px;height:32px;border-radius:50%;
+    border:2px solid #fff;display:flex;align-items:center;justify-content:center;
+    font-size:18px;background:rgba(0,0,0,.35);
+  }
+  footer{max-width:1040px;margin:12px auto 26px;padding:0 16px;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Конструктор шаблона «Три уровня понимания»</h1>
+    <div class="hint">
+      Заполните поля и нажмите «Скачать шаблон для учеников (.html)».
+      Скачается готовый файл <b>index.html</b> с вашей темой, ссылкой и экспортом в Word.
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Настройки задания</h2>
+    <div class="grid g2">
+      <div class="grid">
+        <div>
+          <label for="title">Название работы (заголовок)</label>
+          <input id="title" type="text" value="Самостоятельная: «Три уровня понимания»">
+        </div>
+        <div>
+          <label for="topic">Тема урока</label>
+          <input id="topic" type="text" placeholder="Например: Ваша тема">
+        </div>
+        <div>
+          <label for="videoUrl">Ссылка на видео (YouTube)</label>
+          <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+          <div class="hint">
+            Скопируйте обычную ссылку на ролик с YouTube (из адресной строки или через «Поделиться»).
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="videoCaption">Подпись к видео</label>
+          <input id="videoCaption" type="text" placeholder="Видео по теме урока">
+        </div>
+        <div>
+          <label for="footerText">Текст внизу страницы</label>
+          <textarea id="footerText" placeholder="Например: Шаблон подготовлен учителями Leader IT."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="primary" id="btnDownload">Скачать шаблон для учеников (.html)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Предварительный просмотр</h2>
+    <div class="preview-box">
+      <div id="previewTitle" style="font-weight:600;margin-bottom:6px;">
+        Самостоятельная: «Три уровня понимания»
+        <span class="badge-preview" id="previewTopic">Тема урока</span>
+      </div>
+      <a href="#" class="preview-video-link" id="previewVideoLink">
+        <div class="preview-video-icon">▶</div>
+        <div>
+          <div id="previewVideoCaption">Видео по теме урока</div>
+          <div style="font-size:12px;color:var(--muted);">
+            Откроется в новой вкладке YouTube.
+          </div>
+        </div>
+      </a>
+      <div style="margin-top:10px;font-size:12px;color:var(--muted);" id="previewFooter">
+        Шаблон подготовлен учителем истории.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Этот конструктор работает только в вашем браузере. Файлы не отправляются в интернет.
+</footer>
+
+<script>
+  const $ = (sel) => document.querySelector(sel);
+
+  const inpTitle    = $('#title');
+  const inpTopic    = $('#topic');
+  const inpVideoUrl = $('#videoUrl');
+  const inpVideoCap = $('#videoCaption');
+  const inpFooter   = $('#footerText');
+
+  const prevTitle   = $('#previewTitle');
+  const prevTopic   = $('#previewTopic');
+  const prevVLink   = $('#previewVideoLink');
+  const prevVCap    = $('#previewVideoCaption');
+  const prevFooter  = $('#previewFooter');
+
+  function escapeHtml(str){
+    return (str || '')
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;');
+  }
+
+  function escapeAttr(str){
+    return escapeHtml(str).replace(/"/g,'&quot;');
+  }
+
+  function updatePreview(){
+    const title  = inpTitle.value.trim() || 'Самостоятельная: «Три уровня понимания»';
+    const topic  = inpTopic.value.trim() || 'Тема урока';
+    const vCap   = inpVideoCap.value.trim() || 'Видео по теме урока';
+    const footer = inpFooter.value.trim() || 'Шаблон подготовлен учителем.';
+
+    prevTitle.firstChild.nodeValue = title + ' ';
+    prevTopic.textContent = topic;
+    prevVCap.textContent = vCap;
+    const url = inpVideoUrl.value.trim();
+    prevVLink.href = url || '#';
+    prevFooter.textContent = footer;
+  }
+
+  document.addEventListener('input', updatePreview);
+  updatePreview();
+
+  /* ---------------- ШАБЛОН УЧЕНИЧЕСКОЙ СТРАНИЦЫ ---------------- */
+
+  const STUDENT_HEAD = String.raw`<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>__TITLE__</title>
+<meta name="description" content="Видео по ссылке на YouTube и три уровня рефлексии: понял — удивило — хочу узнать дальше." />
+<style>
+  :root{
+    --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37;
+    --accent:#49b6ff; --paper:#ffffff; --shadow:0 16px 36px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;color:var(--text);
+    background:radial-gradient(1200px 600px at 20% -10%,rgba(73,182,255,.15),transparent),var(--bg);
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(15,27,43,.75);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(212,175,55,.35);
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:14px 16px;}
+  h1{margin:0;font-size:22px;}
+  .badge{
+    display:inline-flex;align-items:center;
+    padding:2px 10px;border-radius:999px;
+    background:linear-gradient(135deg,#ffe9a6,#d4af37);
+    color:#0c1624;font-size:11px;font-weight:600;margin-left:6px;
+  }
+  main{max-width:980px;margin:18px auto;padding:0 16px;display:grid;gap:16px;}
+  .card{
+    background:linear-gradient(180deg,rgba(19,36,58,.96),rgba(19,36,58,.88));
+    border-radius:16px;border:1px solid rgba(212,175,55,.3);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .body{padding:16px;}
+  .card h2{margin:0 0 10px;font-size:18px;}
+  .grid{display:grid;gap:12px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  @media (max-width:720px){.g2{grid-template-columns:1fr}}
+  label{font-weight:600;display:block;margin-bottom:4px;}
+  input[type="text"],input[type="date"],textarea{
+    width:100%;padding:11px 12px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.2);
+    background:#0b1728;color:var(--text);outline:none;font-size:15px;
+  }
+  textarea{min-height:130px;resize:vertical;}
+  .hint{font-size:12px;color:var(--muted);}
+  .video-link-box{display:flex;flex-direction:column;gap:10px;}
+  .video-link-large{
+    display:inline-flex;align-items:center;gap:14px;
+    padding:14px 16px;border-radius:14px;
+    text-decoration:none;color:var(--text);
+    background:radial-gradient(circle at 0 0,rgba(73,182,255,.35),rgba(19,36,58,.95));
+    border:1px solid rgba(212,175,55,.5);
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+  }
+  .video-play-icon{
+    flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+    border:2px solid #fff;display:flex;align-items:center;justify-content:center;
+    font-size:20px;background:rgba(0,0,0,.35);
+  }
+  .video-text-main{font-weight:600;font-size:15px;}
+  .video-text-sub{font-size:13px;color:var(--muted);}
+  .ai-tip{
+    font-size:12px;color:#ffdca8;
+    border-left:3px solid rgba(212,175,55,.8);
+    padding-left:10px;margin-bottom:10px;
+  }
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;}
+  button{
+    cursor:pointer;padding:10px 14px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.6);
+    background:linear-gradient(135deg,#1b2d49,#122338);
+    color:#fff;font-weight:600;-webkit-tap-highlight-color:transparent;
+  }
+  button.primary{
+    border-color:#ffd76a;
+    background:linear-gradient(135deg,#2a3f65,#1a2c4a);
+  }
+  button.ghost{border-color:rgba(255,255,255,.2);background:transparent;}
+  .counter{font-size:12px;color:var(--muted);text-align:right;}
+  .ai-note{font-size:11px;color:#ffb4b4;margin-top:2px;min-height:14px;}
+  .ai-flag{
+    border-color:#ff7b7b !important;
+    box-shadow:0 0 0 1px rgba(255,123,123,.65);
+  }
+  footer{max-width:980px;margin:14px auto 26px;padding:0 16px;color:var(--muted);font-size:12px;text-align:center;}
+
+  @page{size:auto;margin:16mm;}
+  @media print{
+    header{display:none !important;}
+    body{background:var(--paper) !important;color:#000 !important;}
+    .card{background:#fff !important;border:1px solid #ddd !important;box-shadow:none !important;}
+    input,textarea{background:#fff !important;color:#000 !important;border:1px solid #ccc !important;}
+    a{color:#000 !important;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>__TITLE__<span class="badge" id="badgeTopic">__TOPIC__</span></h1>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="body">
+      <h2>Видео для просмотра</h2>
+      <div class="ai-tip">
+        Памятка: можно пользоваться идеями ИИ, но формулируйте ответы своими словами.
+        Не копируйте длинные тексты целиком.
+      </div>
+      <div class="video-link-box">
+        <div class="hint">
+          Нажмите на кнопку ниже, чтобы открыть видео в новой вкладке YouTube. После просмотра заполните поля.
+        </div>
+        <a class="video-link-large" href="__VIDEO_URL__" target="_blank" rel="noopener">
+          <div class="video-play-icon">▶</div>
+          <div>
+            <div class="video-text-main">__VIDEO_CAPTION__</div>
+            <div class="video-text-sub">Видео откроется на YouTube в новой вкладке.</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="body grid g2">
+      <div>
+        <label for="fio">ФИО ученика</label>
+        <input id="fio" type="text" placeholder="Например: Набиев Елькан, Саидазим, Сантана...">
+      </div>
+      <div>
+        <label for="klass">Класс / группа</label>
+        <input id="klass" type="text" placeholder="Например: 8А, 11 Инфинити">
+      </div>
+      <div>
+        <label for="topic">Тема (можно изменить)</label>
+        <input id="topic" type="text" value="__TOPIC__">
+      </div>
+      <div>
+        <label for="date">Дата</label>
+        <input id="date" type="date">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="body grid">
+      <div>
+        <label for="understood">1) Я понял(а)</label>
+        <textarea id="understood" placeholder="Ключевая идея/мысль, которую вы усвоили из видео..."></textarea>
+        <div class="counter" id="c1">0 символов</div>
+        <div class="ai-note" id="a1" aria-live="polite"></div>
+      </div>
+      <div>
+        <label for="surprised">2) Меня удивило</label>
+        <textarea id="surprised" placeholder="Факт, сюжет, цитата или цифра, которые вас удивили..."></textarea>
+        <div class="counter" id="c2">0 символов</div>
+        <div class="ai-note" id="a2" aria-live="polite"></div>
+      </div>
+      <div>
+        <label for="wantmore">3) Хочу узнать дальше</label>
+        <textarea id="wantmore" placeholder="Что бы вы хотели изучить глубже после просмотра видео..."></textarea>
+        <div class="counter" id="c3">0 символов</div>
+        <div class="ai-note" id="a3" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="body">
+      <div class="toolbar">
+        <button class="primary" id="btnDoc">Скачать как Word (.doc)</button>
+        <button id="btnPdf">Экспорт в PDF (Печать)</button>
+        <button class="ghost" id="btnSave">Сохранить в браузер</button>
+        <button class="ghost" id="btnReset">Сбросить</button>
+      </div>
+      <div class="hint" style="margin-top:6px;">
+        Совет: периодически нажимайте «Сохранить в браузер», чтобы не потерять ответы.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  __FOOTER__
+</footer>
+`;
+
+  const STUDENT_TAIL = `</body></html>`;
+
+  // Скрипт, который будет вставлен в ученический шаблон
+  const STUDENT_SCRIPT =
+    '<scr' + 'ipt>' + String.raw`(function(){
+  function $(sel){return document.querySelector(sel);}
+  var fields = ['fio','klass','topic','date','understood','surprised','wantmore'];
+  var STORAGE_KEY = 'reflection3levels:v1';
+
+  var PASTE_MARK_LIMIT = 260;   // мягкая отметка
+  var PASTE_HARD_LIMIT = 1200;  // совсем огромные простыни
+  var pastedFlags = {understood:false,surprised:false,wantmore:false};
+
+  function safeGet(){
+    try{return window.localStorage.getItem(STORAGE_KEY);}catch(e){return null;}
+  }
+  function safeSet(v){
+    try{window.localStorage.setItem(STORAGE_KEY,v);}catch(e){}
+  }
+  function safeDel(){
+    try{window.localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  }
+
+  var dateInput = $('#date');
+  if(!safeGet() && dateInput){
+    var today = new Date().toISOString().slice(0,10);
+    dateInput.value = today;
+  }
+
+  function bindCounter(idTA,idC){
+    var ta = $(idTA), cnt = $(idC);
+    if(!ta || !cnt) return;
+    function upd(){cnt.textContent = (ta.value || '').length + ' символов';}
+    ta.addEventListener('input',upd);upd();
+  }
+  bindCounter('#understood','#c1');
+  bindCounter('#surprised','#c2');
+  bindCounter('#wantmore','#c3');
+
+  function markField(id, flag){
+    pastedFlags[id] = !!flag;
+    var ta = $('#'+id);
+    var noteId = (id === 'understood') ? 'a1' : (id === 'surprised' ? 'a2' : 'a3');
+    var note = $('#'+noteId);
+    if(ta){
+      if(flag){ ta.classList.add('ai-flag'); }
+      else{ ta.classList.remove('ai-flag'); }
+    }
+    if(note){
+      note.textContent = flag
+        ? '⚠ Вставлен длинный текст. Попробуйте пересказать своими словами.'
+        : '';
+    }
+  }
+
+  // ------- Мягкая защита от копипаста «простынями» -------
+  function handlePaste(e){
+    var target = e.target;
+    if(!target || ['understood','surprised','wantmore'].indexOf(target.id) === -1) return;
+
+    var cd = e.clipboardData || window.clipboardData;
+    if(!cd) return;
+    var text = cd.getData('text');
+    if(!text) return;
+
+    var len   = text.length;
+    var lines = (text.match(/\n/g) || []).length;
+
+    var isHard = (len > PASTE_HARD_LIMIT) || (lines > 15);
+    var isSoft = (len > PASTE_MARK_LIMIT) || (lines >= 3);
+
+    if(isHard){
+      e.preventDefault();
+      toast('Слишком большой фрагмент текста. Напишите короче или разделите на части.');
+      return;
+    }
+    if(isSoft){
+      // пометим поле после того, как браузер вставит текст
+      setTimeout(function(){ markField(target.id, true); }, 0);
+    }
+  }
+
+  ['understood','surprised','wantmore'].forEach(function(id){
+    var el = $('#'+id);
+    if(el){
+      el.addEventListener('paste', handlePaste);
+    }
+  });
+
+  function getData(){
+    var data = {};
+    fields.forEach(function(id){
+      var el = $('#'+id);
+      data[id] = el ? (el.value || '') : '';
+    });
+    return data;
+  }
+  function setData(data){
+    fields.forEach(function(id){
+      if(data[id] === undefined) return;
+      var el = $('#'+id);
+      if(el) el.value = data[id];
+    });
+    var badge = $('#badgeTopic');
+    if(badge){
+      badge.textContent = (data.topic && data.topic.trim()) ? data.topic : badge.textContent;
+    }
+    ['#understood','#surprised','#wantmore'].forEach(function(sel,idx){
+      var el = $(sel);
+      var len = el ? (el.value || '').length : 0;
+      var cnt = $('#c'+(idx+1));
+      if(cnt) cnt.textContent = len + ' символов';
+    });
+  }
+
+  function toast(msg){
+    var el = document.createElement('div');
+    el.textContent = msg;
+    el.style.position = 'fixed';
+    el.style.left = '50%';
+    el.style.bottom = '24px';
+    el.style.transform = 'translateX(-50%)';
+    el.style.background = '#0b1728';
+    el.style.color = '#fff';
+    el.style.border = '1px solid rgba(212,175,55,.4)';
+    el.style.padding = '10px 14px';
+    el.style.borderRadius = '10px';
+    el.style.zIndex = '9999';
+    el.style.boxShadow = '0 16px 36px rgba(0,0,0,.35)';
+    document.body.appendChild(el);
+    setTimeout(function(){el.remove();},1800);
+  }
+
+  function saveLocal(){
+    safeSet(JSON.stringify(getData()));
+    toast('Сохранено ✅');
+  }
+  function loadLocal(){
+    var raw = safeGet();
+    if(!raw) return;
+    try{ setData(JSON.parse(raw)); }catch(e){}
+  }
+
+  function resetForm(){
+    if(!confirm('Сбросить все поля?')) return;
+    fields.forEach(function(id){
+      var el = $('#'+id);
+      if(el) el.value = '';
+    });
+    safeDel();
+    var today = new Date().toISOString().slice(0,10);
+    if(dateInput) dateInput.value = today;
+    ['#c1','#c2','#c3'].forEach(function(sel){
+      var el = $(sel); if(el) el.textContent = '0 символов';
+    });
+    markField('understood',false);
+    markField('surprised',false);
+    markField('wantmore',false);
+  }
+
+  document.addEventListener('input',function(e){
+    if(!e || !e.target) return;
+    var id = e.target.id;
+    if(fields.indexOf(id) === -1) return;
+
+    // если ученик сильно переработал текст, снимем отметку
+    if(['understood','surprised','wantmore'].indexOf(id) !== -1){
+      var val = e.target.value || '';
+      var lines = (val.match(/\n/g) || []).length;
+      if(val.length < PASTE_MARK_LIMIT && lines < 3){
+        markField(id,false);
+      }
+    }
+
+    if(id === 'topic'){
+      var badge = $('#badgeTopic');
+      if(badge) badge.textContent = e.target.value || badge.textContent;
+    }
+    saveLocal();
+  });
+
+  function safeHtml(s){
+    return (s || '')
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/\r\n|\r|\n/g,'<br>');
+  }
+
+  function exportToWord(){
+    var data = getData();
+    var today = new Date();
+    var rawName = 'Refleksiya_' + (data.fio || 'bez_imeni').trim().replace(/\s+/g,'_') +
+      '_' + (data.date || 'data') + '.doc';
+    var fileName = rawName.replace(/[\/\\:*?"<>|]+/g,'_');
+
+    var styles = ''
+      + '<style>'
+      + 'body{font-family:"Segoe UI",Arial,sans-serif;color:#111;line-height:1.5;}'
+      + 'h1{font-size:20pt;margin:0 0 8pt;}'
+      + 'h2{font-size:14pt;margin:14pt 0 6pt;}'
+      + '.meta{margin:8pt 0 14pt;font-size:11pt;}'
+      + '.box{border:1pt solid #bbb;border-radius:6pt;padding:10pt;background:#fff;}'
+      + '.label{color:#555;font-weight:bold;}'
+      + '</style>'
+      + '<!--[if gte mso 9]><xml><w:WordDocument>'
+      + '<w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/>'
+      + '</w:WordDocument></xml><![endif]-->';
+
+    var html = ''
+      + '<!doctype html><html><head><meta charset="utf-8">' + styles + '</head><body>'
+      + '<h1>Самостоятельная: «Три уровня понимания»</h1>'
+      + '<div class="meta">'
+      + '<div><span class="label">Тема:</span> ' + safeHtml(data.topic) + '</div>'
+      + '<div><span class="label">ФИО:</span> ' + safeHtml(data.fio) + '</div>'
+      + '<div><span class="label">Класс/группа:</span> ' + safeHtml(data.klass) + '</div>'
+      + '<div><span class="label">Дата:</span> ' + safeHtml(data.date) + '</div>'
+      + '</div>'
+      + '<h2>1) Я понял(а)</h2><div class="box">' + safeHtml(data.understood) + '</div>'
+      + '<h2>2) Меня удивило</h2><div class="box">' + safeHtml(data.surprised) + '</div>'
+      + '<h2>3) Хочу узнать дальше</h2><div class="box">' + safeHtml(data.wantmore) + '</div>';
+
+    // Примечание для учителя по длинным вставкам
+    var notes = [];
+    if(pastedFlags.understood){
+      notes.push('Поле «Я понял(а)» содержит длинную вставку текста (возможно, из ИИ или интернета).');
+    }
+    if(pastedFlags.surprised){
+      notes.push('Поле «Меня удивило» содержит длинную вставку текста (возможно, из ИИ или интернета).');
+    }
+    if(pastedFlags.wantmore){
+      notes.push('Поле «Хочу узнать дальше» содержит длинную вставку текста (возможно, из ИИ или интернета).');
+    }
+    if(notes.length){
+      html += '<h2>Примечание для учителя</h2><div class="box"><ul>';
+      notes.forEach(function(n){
+        html += '<li>' + safeHtml(n) + '</li>';
+      });
+      html += '</ul></div>';
+    }
+
+    html += '<div class="meta" style="margin-top:16pt;color:#666">Сформировано: ' + today.toLocaleString() + '</div>';
+    html += '</body></html>';
+
+    var blob = new Blob(['\ufeff', html], {type:'application/msword'});
+    if(window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function'){
+      window.navigator.msSaveOrOpenBlob(blob,fileName);
+      return;
+    }
+    var url = URL.createObjectURL(blob);
+    var a   = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);a.remove();},0);
+  }
+
+  var btnDoc  = $('#btnDoc');
+  var btnPdf  = $('#btnPdf');
+  var btnSave = $('#btnSave');
+  var btnReset= $('#btnReset');
+
+  if(btnDoc)  btnDoc.addEventListener('click',exportToWord);
+  if(btnPdf)  btnPdf.addEventListener('click',function(){window.print();});
+  if(btnSave) btnSave.addEventListener('click',saveLocal);
+  if(btnReset)btnReset.addEventListener('click',resetForm);
+
+  loadLocal();
+})();` + '</scr' + 'ipt>';
+
+  function buildStudentHtml(){
+    const title  = inpTitle.value.trim() || 'Самостоятельная: «Три уровня понимания»';
+    const topic  = inpTopic.value.trim() || 'Тема урока';
+    const urlRaw = inpVideoUrl.value.trim() || '#';
+    const vCap   = inpVideoCap.value.trim() || 'Видео по теме урока';
+    const footer = inpFooter.value.trim() || 'Шаблон подготовлен учителем.';
+
+    let html = STUDENT_HEAD;
+    html = html.replace(/__TITLE__/g, escapeHtml(title));
+    html = html.replace(/__TOPIC__/g, escapeHtml(topic));
+    html = html.replace(/__VIDEO_URL__/g, escapeAttr(urlRaw));
+    html = html.replace(/__VIDEO_CAPTION__/g, escapeHtml(vCap));
+    html = html.replace(/__FOOTER__/g, escapeHtml(footer));
+
+    html += STUDENT_SCRIPT;
+    html += STUDENT_TAIL;
+    return html;
+  }
+
+  $('#btnDownload').addEventListener('click', function(){
+    const html = buildStudentHtml();
+    const blob = new Blob([html], {type:'text/html'});
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},0);
+  });
+</script>
+</body>
+</html>
+
+
